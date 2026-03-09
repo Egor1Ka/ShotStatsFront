@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useAuth } from "@/contexts/AuthContext";
 import { useLocale } from "@/contexts/LocaleContext";
 import { getLogoutUrl } from "@/lib/backend";
+import CurrentPlanCard from "@/components/CurrentPlanCard";
 
 export default function ProfilePage() {
   const { user } = useAuth();
@@ -18,7 +19,6 @@ export default function ProfilePage() {
       <h1 className="font-display text-2xl uppercase tracking-wide text-[var(--theme-text)]">
         {t("profile.title")}
       </h1>
-
       <div className="max-w-md rounded-theme-lg bg-modal p-6 shadow-theme-subtle">
         <div className="flex items-center gap-4">
           {user.avatar ? (
@@ -56,6 +56,17 @@ export default function ProfilePage() {
           </a>
         </div>
       </div>
+      
+
+      <section className="max-w-md" aria-labelledby="plan-heading">
+        <h2
+          id="plan-heading"
+          className="mb-3 text-sm font-semibold uppercase tracking-wider text-[var(--theme-text-muted)]"
+        >
+          {t("nav.pricing")}
+        </h2>
+        <CurrentPlanCard />
+      </section>
     </div>
   );
 }

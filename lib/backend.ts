@@ -120,3 +120,58 @@ export async function deleteSession(id: string): Promise<void> {
     throw new Error((await res.json()).error ?? res.statusText);
   }
 }
+
+/** Billing: free tier usage and subscription state */
+export interface BillingFree {
+  periodKey: string;
+  used: number;
+  limit: number;
+  remaining: number;
+}
+
+export interface BillingSubscription {
+  hasActive: boolean;
+  remainingCredits: number;
+  expiresAt: string | null;
+  entitlements: Record<string, unknown>;
+}
+
+export interface BillingSubscriptionRecord {
+  id: string;
+  userId: string;
+  planCode: string;
+  planVersion: number;
+  planSnapshot: {
+    name: string;
+    billing: { durationDays: number; sessionCredits: number };
+    entitlements: Record<string, unknown>;
+  };
+  status: string;
+  totalCredits: number;
+  remainingCredits: number;
+  consumedCredits: number;
+  startsAt: string | null;
+  expiresAt: string | null;
+  source: string;
+  createdAt: string | null;
+  updatedAt: string | null;
+}
+
+export interface BillingStatus {
+  accessSource: "subscription" | "free" | "none";
+  free: BillingFree;
+  subscription: BillingSubscription;
+  activeSubscription: BillingSubscriptionRecord | null;
+  queuedSubscriptions: BillingSubscriptionRecord[];
+  entitlements: Record<string, unknown>;
+}
+
+export async function getBillingStatus(): Promise<BillingStatus> {
+  const res = await backendFetch("/billing/status");
+  if (!res.ok) {
+    if (res.status === 401) throw new Error("Unauthorized");
+    const data = (await res.json()) as { error?: string };
+    throw new Error(data.error ?? "Failed to load billing status");
+  }
+  return res.json() as Promise<BillingStatus>;
+}

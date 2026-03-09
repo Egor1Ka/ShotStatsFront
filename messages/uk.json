@@ -200,5 +200,26 @@
     "formats": "MP4, MOV до 500 МБ",
     "selectFile": "Вибрати файл",
     "startAnalysis": "Почати аналіз"
+  },
+  "billing": {
+    "testAccess": "Безкоштовні сесії цього місяця",
+    "freeRemaining": "Можна створити ще {remaining} з {limit} аналізів безкоштовно.",
+    "viewTariffs": "Переглянути тарифи та збільшити ліміт",
+    "sessionsOf": "{used} з {limit}"
+  },
+  "plan": {
+    "currentStatus": "Поточний статус",
+    "active": "Активна",
+    "free": "Базовий",
+    "freeDesc": "Безкоштовний тариф: обмежена кількість сесій на місяць.",
+    "upgrade": "Підвищити рівень",
+    "manageSubscription": "Керування підпискою",
+    "nextBilling": "Наступне списання: {date}",
+    "sessionsPerMonth": "Сесій на місяць",
+    "historyDays": "Історія",
+    "exportData": "Експорт даних",
+    "no": "Ні",
+    "unlimited": "Безліміт",
+    "days": "днів"
   }
 }

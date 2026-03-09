@@ -7,6 +7,7 @@ import LocaleSwitcher from "@/components/LocaleSwitcher";
 import ThemeSwitcher from "@/components/ThemeSwitcher";
 import Logo from "@/components/Logo";
 import BrandName from "@/components/BrandName";
+import FreeTierBanner from "@/components/FreeTierBanner";
 import { useAuth } from "@/contexts/AuthContext";
 import { useLocale } from "@/contexts/LocaleContext";
 
@@ -121,6 +122,12 @@ export default function AppLayout({
             ))}
           </div>
         </nav>
+
+        {pathname !== "/app/profile" && (
+          <div className="mb-6">
+            <FreeTierBanner />
+          </div>
+        )}
 
         <main>{children}</main>
       </div>

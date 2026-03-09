@@ -200,5 +200,26 @@
     "formats": "MP4, MOV up to 500 MB",
     "selectFile": "Select file",
     "startAnalysis": "Start analysis"
+  },
+  "billing": {
+    "testAccess": "Free sessions this month",
+    "freeRemaining": "You can create {remaining} more of {limit} analyses for free.",
+    "viewTariffs": "View plans and increase your limit",
+    "sessionsOf": "{used} of {limit}"
+  },
+  "plan": {
+    "currentStatus": "Current status",
+    "active": "Active",
+    "free": "Basic",
+    "freeDesc": "Free tier: limited sessions per month.",
+    "upgrade": "Upgrade",
+    "manageSubscription": "Manage subscription",
+    "nextBilling": "Next billing: {date}",
+    "sessionsPerMonth": "Sessions per month",
+    "historyDays": "History",
+    "exportData": "Data export",
+    "no": "No",
+    "unlimited": "Unlimited",
+    "days": "days"
   }
 }

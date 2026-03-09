@@ -3,6 +3,7 @@
 import { useCallback, useState } from "react";
 import { analyzeVideo } from "@/lib/api";
 import { saveSession } from "@/lib/history";
+import { notifyBillingUpdated } from "@/lib/billingEvents";
 import type { AnalyzeResponse, Zones } from "@/lib/types";
 import HalfCourt from "./HalfCourt";
 
@@ -75,6 +76,7 @@ export default function VideoUpload() {
           accuracy: data.accuracy,
           zones: data.zones ?? {},
         });
+        notifyBillingUpdated();
       } catch (err) {
         setError(err instanceof Error ? err.message : "Ошибка анализа");
       } finally {

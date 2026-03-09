@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { getWsUrl } from "@/lib/api";
 import { saveSession } from "@/lib/history";
+import { notifyBillingUpdated } from "@/lib/billingEvents";
 import type { FrameStats, Zones } from "@/lib/types";
 import HalfCourt from "./HalfCourt";
 
@@ -118,9 +119,11 @@ export default function LiveStream() {
                 shots_total: final.shots_total,
                 accuracy: final.accuracy,
                 zones: final.zones ?? {},
-              }).catch(() => {
-                // Session not saved (e.g. not logged in); user can still see result on screen
-              });
+              })
+                .then(() => notifyBillingUpdated())
+                .catch(() => {
+                  // Session not saved (e.g. not logged in); user can still see result on screen
+                });
             }
             cancelAnimationFrame(rafRef.current);
             stopCamera();

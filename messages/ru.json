@@ -200,5 +200,26 @@
     "formats": "MP4, MOV до 500 МБ",
     "selectFile": "Выбрать файл",
     "startAnalysis": "Начать анализ"
+  },
+  "billing": {
+    "testAccess": "Бесплатные сессии в этом месяце",
+    "freeRemaining": "Можно создать ещё {remaining} из {limit} анализов бесплатно.",
+    "viewTariffs": "Смотреть тарифы и расширить лимит",
+    "sessionsOf": "{used} из {limit}"
+  },
+  "plan": {
+    "currentStatus": "Текущий статус",
+    "active": "Активен",
+    "free": "Базовый",
+    "freeDesc": "Бесплатный тариф: ограниченное число сессий в месяц.",
+    "upgrade": "Повысить уровень",
+    "manageSubscription": "Управление подпиской",
+    "nextBilling": "Следующее списание: {date}",
+    "sessionsPerMonth": "Сессий в месяц",
+    "historyDays": "История",
+    "exportData": "Экспорт данных",
+    "no": "Нет",
+    "unlimited": "Безлимит",
+    "days": "дней"
   }
 }
