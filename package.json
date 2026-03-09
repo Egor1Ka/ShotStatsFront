@@ -1,0 +1,31 @@
+{
+  "name": "ai-basketball-tracker-front",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "npx concurrently \"npm run tailwind:watch\" \"next dev -p 5173\"",
+    "dev:next": "next dev -p 5173",
+    "tailwind:build": "npx tailwindcss -i ./app/globals.css -o ./public/tailwind.css -c ./tailwind.config.js",
+    "tailwind:watch": "npx tailwindcss -i ./app/globals.css -o ./public/tailwind.css -c ./tailwind.config.js --watch",
+    "build": "npm run tailwind:build && next build",
+    "start": "next start -p 5173",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "next": "14.2.21",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "@types/node": "^20.0.0",
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
+    "autoprefixer": "^10.4.0",
+    "eslint": "^8.0.0",
+    "eslint-config-next": "14.2.21",
+    "postcss": "^8.4.0",
+    "tailwindcss": "^3.4.0",
+    "typescript": "^5.0.0"
+  }
+}

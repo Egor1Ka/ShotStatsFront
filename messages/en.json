@@ -1,0 +1,204 @@
+{
+  "nav": {
+    "features": "Features",
+    "how": "How it works",
+    "pricing": "Pricing",
+    "faq": "FAQ",
+    "login": "Log in",
+    "toHome": "To home"
+  },
+  "hero": {
+    "label": "TELEMETRY SYSTEM",
+    "title1": "Analyze",
+    "title2": "every shot.",
+    "title3": "Win more.",
+    "subtitle": "AI platform for detailed shot mechanics and court efficiency analysis. Turn video into winning metrics.",
+    "cta": "Start free",
+    "ctaHint": "// Google Auth",
+    "meta": "Already 2,000+ coaches and players use the system."
+  },
+  "logos": {
+    "trust": "Trusted by"
+  },
+  "features": {
+    "label": "CORE SYSTEM",
+    "title": "Platform benefits",
+    "items": {
+      "realtime": {
+        "title": "Real-time analysis",
+        "desc": "Connect a camera and get telemetry for every shot with under 200ms latency."
+      },
+      "upload": {
+        "title": "Video upload",
+        "desc": "Upload game or practice footage. AI detects court, player and ball automatically."
+      },
+      "zones": {
+        "title": "Zone statistics",
+        "desc": "Half-court heat map. Detailed accuracy (FG%) across 14 zones."
+      },
+      "history": {
+        "title": "Session history",
+        "desc": "Cloud sync. Compare progress by week, month and season."
+      },
+      "accuracy": {
+        "title": "Up to 95% accuracy",
+        "desc": "Neural network trained on millions of shots. Recognizes swishes, rim and backboard bounces."
+      },
+      "devices": {
+        "title": "Any device",
+        "desc": "Responsive web UI works on phones, tablets and PCs — no install."
+      }
+    }
+  },
+  "how": {
+    "label": "INTEGRATION PROTOCOL",
+    "title": "How it works",
+    "step1": { "title": "Input data", "desc": "Turn on your phone camera at practice or upload a past game recording to the control panel." },
+    "step2": { "title": "AI analysis", "desc": "HoopStats core scans frames, builds a skeletal model of the player and computes ball trajectory." },
+    "step3": { "title": "Telemetry", "desc": "Get detailed stats, heat maps and progress charts in one tactical dashboard." }
+  },
+  "faq": {
+    "label": "KNOWLEDGE BASE",
+    "title": "FAQ",
+    "items": {
+      "camera": { "q": "Do I need a special camera?", "a": "No. HoopStats algorithms are optimized for standard smartphone cameras (iPhone 11+, Android equivalents). Just mount the phone on a tripod." },
+      "recognition": { "q": "How does shot recognition work?", "a": "We use computer vision neural networks. The platform detects court layout, tracks the player skeleton in 3D and computes ball trajectory to the millisecond." },
+      "mobile": { "q": "Can I use it on my phone?", "a": "Yes. HoopStats is a PWA. You can open the control panel in your mobile browser on the court and start real-time analysis." },
+      "data": { "q": "Where is my data stored?", "a": "All stats, shot clips and heat maps are encrypted and stored on secure cloud servers. You can access them from any device when signed in." },
+      "trial": { "q": "Is there a free PRO trial?", "a": "Yes. On signup you get 14 days of full PRO access with no card required to test telemetry in real conditions." },
+      "cancel": { "q": "How do I cancel my subscription?", "a": "Subscription is managed in profile settings. Cancel in one click with no hidden terms. After canceling you keep the free tier." }
+    }
+  },
+  "feedback": {
+    "label": "EFFECTIVENESS RATING",
+    "title": "Feedback",
+    "items": {
+      "coach": {
+        "quote": "We used to spend hours cutting video and manually counting percentages by zone. Now I just set up a tripod, and by the end of practice I have a full report for each player.",
+        "name": "Alexander M.",
+        "role": "Coach, Sports School of Olympic Reserve"
+      },
+      "player": {
+        "quote": "Numbers don't lie. HoopStats showed my efficiency from the right angle is 15% lower than from the left. We adjusted my footwork, and results improved in two weeks.",
+        "name": "Denis K.",
+        "role": "Professional player"
+      },
+      "analyst": {
+        "quote": "For scouting it's indispensable. I run opponent game footage through the platform and get a clear picture of their shooting preferences before the match.",
+        "name": "Sergey V.",
+        "role": "Sports analyst"
+      }
+    }
+  },
+  "pricing": {
+    "label": "SYSTEM ACCESS",
+    "title": "Pricing plans",
+    "badge": "OPTIMAL",
+    "period": "/mo",
+    "base": {
+      "name": "BASE_TIER",
+      "desc": "For individual practice and getting started.",
+      "f1": "Up to 500 shots/month",
+      "f2": "Video upload (up to 5 min)",
+      "f3": "Basic zone stats",
+      "f4": "7-day history",
+      "cta": "Choose plan"
+    },
+    "pro": {
+      "name": "PRO_ACCOUNT",
+      "desc": "Full toolkit for serious players and scouts.",
+      "f1": "Unlimited shot analysis",
+      "f2": "Real-time analysis",
+      "f3": "14-zone breakdown",
+      "f4": "Release angle and time",
+      "f5": "Unlimited history",
+      "cta": "Get PRO"
+    },
+    "team": {
+      "name": "TEAM_CENTER",
+      "desc": "For coaches, academies and pro clubs.",
+      "f1": "All PRO features",
+      "f2": "Up to 15 player profiles",
+      "f3": "Team summary stats",
+      "f4": "Data export (CSV/PDF)",
+      "f5": "Priority support",
+      "cta": "Choose plan"
+    }
+  },
+  "cta": {
+    "title1": "Start analyzing",
+    "title2": "shots today",
+    "subtitle": "Turn practice into precise data. No credit card to start.",
+    "button": "Sign in with Google",
+    "hint": "SYS_REQ: BROWSER + CAMERA"
+  },
+  "footer": {
+    "brand": "HOOPSTATS //",
+    "tagline": "Tactical shot telemetry and analytics system powered by AI.",
+    "product": "Product",
+    "support": "Support",
+    "legal": "Legal",
+    "features": "Features",
+    "integration": "Integration",
+    "tariffs": "Pricing",
+    "updates": "Updates",
+    "knowledgeBase": "Knowledge base",
+    "apiDocs": "API docs",
+    "contacts": "Contacts",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "copyright": "© {year} HOOPSTATS. ALL SYSTEMS OPERATIONAL.",
+    "designVer": "DESIGN_VER_2.4.1"
+  },
+  "login": {
+    "loading": "Loading…",
+    "subtitle": "Shot analysis system",
+    "google": "Sign in with Google",
+    "toHome": "← To home"
+  },
+  "error": {
+    "title": "Something went wrong",
+    "hint": "Open browser console (F12 → Console) for details.",
+    "retry": "Try again"
+  },
+  "history": {
+    "title": "History",
+    "loadError": "Failed to load history",
+    "refresh": "Refresh",
+    "loading": "Loading…",
+    "sourceLive": "Live",
+    "sourceUpload": "Video upload",
+    "score": "Score",
+    "completed": "— Completed",
+    "delete": "Delete",
+    "loginRequired": "Sign in with Google to see session history.",
+    "empty": "No saved sessions. Finish a live session or upload video — it will appear here.",
+    "made": "Made",
+    "total": "Total",
+    "accuracy": "Accuracy",
+    "zonesTitle": "Floor zones"
+  },
+  "theme": {
+    "dark": "Switch to dark theme",
+    "light": "Switch to light theme"
+  },
+  "app": {
+    "live": "Live",
+    "upload": "Upload video",
+    "history": "History",
+    "profile": "Profile",
+    "logout": "Log out"
+  },
+  "profile": {
+    "title": "Profile",
+    "email": "Email",
+    "logout": "Sign out"
+  },
+  "upload": {
+    "title": "VIDEO ANALYSIS",
+    "dragHint": "Drag video here",
+    "formats": "MP4, MOV up to 500 MB",
+    "selectFile": "Select file",
+    "startAnalysis": "Start analysis"
+  }
+}

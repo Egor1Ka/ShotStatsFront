@@ -1,0 +1,203 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ——— HoopStats landing style guide ———
+   Uses theme vars so light/dark switch works on index. */
+@layer components {
+  .landing-page ::selection {
+    background: var(--theme-accent);
+    color: var(--ds-text-inverse);
+  }
+
+  /* ——— Layout (style guide) ——— */
+  .landing-grid {
+    @apply grid grid-cols-landing;
+  }
+
+  .landing-inner {
+    @apply col-start-2;
+  }
+
+  /* ——— Section header ——— */
+  .section-label-line::before {
+    content: "";
+    height: 1px;
+    width: 40px;
+    background: var(--theme-accent);
+  }
+
+  .section-label {
+    @apply section-label-line mb-4 flex items-center gap-4 font-mono text-xs uppercase tracking-wider text-accent;
+  }
+
+  .section-title {
+    @apply font-display text-display-section uppercase tracking-wide;
+    color: var(--theme-text);
+  }
+
+  .section-header {
+    @apply mb-16;
+  }
+
+  .section-header-centered .section-label {
+    @apply justify-center;
+  }
+
+  .section-header-centered .section-title {
+    @apply text-center;
+  }
+
+  /* ——— Buttons ——— */
+  .btn-hoopstats-shine::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.2),
+      transparent
+    );
+    transform: translateX(-100%);
+    transition: transform 0.5s ease;
+  }
+
+  .btn-hoopstats-shine:hover::before {
+    transform: translateX(100%);
+  }
+
+  .btn-hoopstats {
+    @apply btn-hoopstats-shine relative inline-flex items-center justify-center overflow-hidden border border-accent bg-accent px-8 py-5 font-mono text-sm font-bold uppercase tracking-wider transition duration-300 hover:shadow-accent-glow;
+    color: var(--ds-text-inverse);
+  }
+
+  .btn-hoopstats-sm {
+    @apply btn-hoopstats-shine relative inline-flex items-center justify-center overflow-hidden border border-accent bg-accent px-8 py-3 font-mono text-sm font-bold uppercase tracking-wider transition duration-300 hover:shadow-accent-glow;
+    color: var(--ds-text-inverse);
+  }
+
+  .btn-hoopstats-outline {
+    @apply relative inline-flex items-center justify-center border border-border-muted bg-transparent px-8 py-5 font-mono text-sm font-bold uppercase tracking-wider transition duration-300 hover:border-accent;
+    color: var(--theme-text);
+  }
+
+  /* ——— Nav ——— */
+  .link-nav-landing {
+    @apply text-sm font-medium transition hover:opacity-100;
+    color: var(--theme-text-muted);
+  }
+
+  .link-nav-landing:hover {
+    color: var(--theme-text);
+  }
+
+  /* ——— Cards ——— */
+  .card-hoopstats {
+    @apply border border-border bg-modal;
+  }
+
+  .card-hoopstats-popular {
+    @apply scale-105 border-accent shadow-accent-glow-lg;
+  }
+
+  .feature-card {
+    @apply relative p-8 transition-colors;
+    background: var(--theme-surface);
+    border-color: var(--theme-border);
+  }
+
+  .feature-card:hover {
+    background: var(--theme-surface-alt);
+  }
+
+  .feature-num {
+    @apply absolute right-8 top-6 font-mono text-2xl;
+    color: var(--theme-text-muted);
+  }
+
+  .price-name {
+    @apply mb-4 block font-mono text-sm text-label;
+  }
+
+  .price-name-accent {
+    @apply mb-4 block font-mono text-sm text-accent;
+  }
+
+  .price-value {
+    @apply font-display text-price-amount leading-none;
+    color: var(--theme-text);
+  }
+
+  .price-period {
+    @apply font-body text-2xl text-label;
+  }
+
+  .price-desc {
+    @apply mt-2 border-b border-border pb-8 text-sm text-label;
+  }
+
+  .price-feature-item {
+    @apply flex items-center gap-2.5 text-sm;
+    color: var(--theme-text);
+  }
+
+  .price-feature-plus {
+    @apply font-mono font-bold text-accent;
+  }
+
+  .badge-popular {
+    @apply absolute right-8 top-0 -translate-y-1/2 px-3 py-1 font-mono text-xs font-bold uppercase tracking-wider;
+    background: var(--theme-accent);
+    color: var(--ds-text-inverse);
+  }
+
+  /* ——— Hero / overlay ——— */
+  .data-overlay {
+    @apply absolute border border-accent p-4 font-mono backdrop-blur-sm;
+    background: color-mix(in srgb, var(--theme-modal-bg) 80%, transparent);
+    color: var(--theme-text);
+  }
+
+  .data-overlay-label {
+    @apply text-[0.65rem] text-label;
+  }
+
+  .data-overlay-value {
+    @apply text-2xl font-bold leading-none text-accent;
+  }
+
+  /* ——— App (design system: works in light + dark) ——— */
+  .app-card {
+    @apply border border-border bg-modal rounded-theme-lg shadow-theme-subtle;
+  }
+
+  .app-label {
+    @apply font-mono text-xs uppercase tracking-wider text-label;
+  }
+
+  .app-btn-primary {
+    @apply inline-flex items-center justify-center rounded-theme-md border border-accent bg-accent px-6 py-3 font-mono text-sm font-bold uppercase tracking-wider text-[var(--ds-text-inverse)] transition hover:opacity-90 hover:shadow-theme-hover focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-[var(--theme-bg)];
+  }
+
+  /* ——— FAQ ——— */
+  .landing-page details summary {
+    list-style: none;
+  }
+
+  .landing-page details summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .landing-page details summary::after {
+    content: "+";
+    font-family: "JetBrains Mono", monospace;
+    color: var(--theme-accent);
+    font-size: 1.5rem;
+    transition: transform 0.3s;
+  }
+
+  .landing-page details[open] summary::after {
+    transform: rotate(45deg);
+  }
+}
