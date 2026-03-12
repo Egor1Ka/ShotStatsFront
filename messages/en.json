@@ -14,7 +14,6 @@
     "title3": "Win more.",
     "subtitle": "AI platform for detailed shot mechanics and court efficiency analysis. Turn video into winning metrics.",
     "cta": "Start free",
-    "ctaHint": "// Google Auth",
     "meta": "Already 2,000+ coaches and players use the system."
   },
   "logos": {
@@ -53,20 +52,47 @@
   "how": {
     "label": "INTEGRATION PROTOCOL",
     "title": "How it works",
-    "step1": { "title": "Input data", "desc": "Turn on your phone camera at practice or upload a past game recording to the control panel." },
-    "step2": { "title": "AI analysis", "desc": "HoopStats core scans frames, builds a skeletal model of the player and computes ball trajectory." },
-    "step3": { "title": "Telemetry", "desc": "Get detailed stats, heat maps and progress charts in one tactical dashboard." }
+    "step1": {
+      "title": "Input data",
+      "desc": "Turn on your phone camera at practice or upload a past game recording to the control panel."
+    },
+    "step2": {
+      "title": "AI analysis",
+      "desc": "HoopStats core scans frames, builds a skeletal model of the player and computes ball trajectory."
+    },
+    "step3": {
+      "title": "Telemetry",
+      "desc": "Get detailed stats, heat maps and progress charts in one tactical dashboard."
+    }
   },
   "faq": {
     "label": "KNOWLEDGE BASE",
     "title": "FAQ",
     "items": {
-      "camera": { "q": "Do I need a special camera?", "a": "No. HoopStats algorithms are optimized for standard smartphone cameras (iPhone 11+, Android equivalents). Just mount the phone on a tripod." },
-      "recognition": { "q": "How does shot recognition work?", "a": "We use computer vision neural networks. The platform detects court layout, tracks the player skeleton in 3D and computes ball trajectory to the millisecond." },
-      "mobile": { "q": "Can I use it on my phone?", "a": "Yes. HoopStats is a PWA. You can open the control panel in your mobile browser on the court and start real-time analysis." },
-      "data": { "q": "Where is my data stored?", "a": "All stats, shot clips and heat maps are encrypted and stored on secure cloud servers. You can access them from any device when signed in." },
-      "trial": { "q": "Is there a free PRO trial?", "a": "Yes. On signup you get 14 days of full PRO access with no card required to test telemetry in real conditions." },
-      "cancel": { "q": "How do I cancel my subscription?", "a": "Subscription is managed in profile settings. Cancel in one click with no hidden terms. After canceling you keep the free tier." }
+      "camera": {
+        "q": "Do I need a special camera?",
+        "a": "No. HoopStats algorithms are optimized for standard smartphone cameras (iPhone 11+, Android equivalents). Just mount the phone on a tripod."
+      },
+      "recognition": {
+        "q": "How does shot recognition work?",
+        "a": "We use computer vision neural networks. The platform detects court layout, tracks the player skeleton in 3D and computes ball trajectory to the millisecond."
+      },
+      "mobile": {
+        "q": "Can I use it on my phone?",
+        "a": "Yes. HoopStats is a PWA. You can open the control panel in your mobile browser on the court and start real-time analysis."
+      },
+      "data": {
+        "q": "Where is my data stored?",
+        "a": "All stats, shot clips and heat maps are encrypted and stored on secure cloud servers. You can access them from any device when signed in."
+      },
+      "trial": {
+        "q": "Is there a free PRO trial?",
+        "a": "Yes. On signup you get 14 days of full PRO access with no card required to test telemetry in real conditions."
+      },
+      "cancel": {
+        "q": "How do I cancel my subscription?",
+        "a": "Subscription is managed in profile settings. Cancel in one click with no hidden terms. After canceling you keep the free tier."
+      }
     }
   },
   "feedback": {
@@ -94,36 +120,24 @@
     "label": "SYSTEM ACCESS",
     "title": "Pricing plans",
     "badge": "OPTIMAL",
-    "period": "/mo",
+    "period": "$/mo",
+    "free": "Free",
     "subscribeLoading": "Redirecting…",
     "base": {
       "name": "BASE_TIER",
       "desc": "For individual practice and getting started.",
-      "f1": "Up to 500 shots/month",
-      "f2": "Video upload (up to 5 min)",
+      "f1": "5 analyses per month",
+      "f2": "Statistics",
       "f3": "Basic zone stats",
-      "f4": "7-day history",
       "cta": "Choose plan"
     },
     "pro": {
       "name": "PRO_ACCOUNT",
       "desc": "Full toolkit for serious players and scouts.",
-      "f1": "Unlimited shot analysis",
-      "f2": "Real-time analysis",
-      "f3": "14-zone breakdown",
-      "f4": "Release angle and time",
-      "f5": "Unlimited history",
+      "f1": "100 analyses per month",
+      "f2": "Unlimited history",
+      "f3": "Real-time analysis (soon)",
       "cta": "Get PRO"
-    },
-    "team": {
-      "name": "TEAM_CENTER",
-      "desc": "For coaches, academies and pro clubs.",
-      "f1": "All PRO features",
-      "f2": "Up to 15 player profiles",
-      "f3": "Team summary stats",
-      "f4": "Data export (CSV/PDF)",
-      "f5": "Priority support",
-      "cta": "Choose plan"
     }
   },
   "cta": {
@@ -191,7 +205,9 @@
     "upload": "Upload video",
     "history": "History",
     "profile": "Profile",
-    "logout": "Log out"
+    "logout": "Log out",
+    "comingSoon": "Coming Soon",
+    "comingSoonDesc": "Live streaming is under development. Stay tuned!"
   },
   "profile": {
     "title": "Profile",
@@ -207,7 +223,33 @@
     "dragHint": "Drag video here",
     "formats": "MP4, MOV up to 500 MB",
     "selectFile": "Select file",
-    "startAnalysis": "Start analysis"
+    "changeFile": "Change file",
+    "videoSelected": "Video selected",
+    "videoPreviewAlt": "Video preview",
+    "startAnalysis": "Start analysis",
+    "analyzing": "Analyzing…",
+    "selectFileError": "Please select a file",
+    "analysisError": "Analysis error",
+    "progressProcessing": "Processing video…",
+    "progressDone": "Done!",
+    "shotsTotal": "Total shots",
+    "shotsMade": "Made",
+    "shotsMissed": "Missed",
+    "accuracy": "Accuracy",
+    "zonesTitle": "Floor zones"
+  },
+  "live": {
+    "wsError": "WebSocket error",
+    "cameraError": "Failed to enable camera",
+    "connecting": "Connecting…",
+    "start": "Start streaming",
+    "stop": "Stop",
+    "shotsTotal": "Total shots",
+    "shotsMade": "Made",
+    "shotsMissed": "Missed",
+    "accuracy": "Accuracy",
+    "cameraHint": "Click \"Start streaming\" and allow camera access",
+    "zonesTitle": "Floor zones"
   },
   "billing": {
     "testAccess": "Free sessions this month",

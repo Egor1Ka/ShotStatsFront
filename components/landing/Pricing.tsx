@@ -5,16 +5,15 @@ import { getLoginUrl, createCheckoutSession } from "@/lib/backend";
 import { useLocale } from "@/contexts/LocaleContext";
 import { useAuth } from "@/contexts/AuthContext";
 
-const PLAN_IDS = ["base", "pro", "team"] as const;
+const PLAN_IDS = ["base", "pro"] as const;
 const POPULAR_PLAN: (typeof PLAN_IDS)[number] = "pro";
-const PLAN_PRICES = { base: "0", pro: "299", team: "799" } as const;
+const PLAN_PRICES: Record<(typeof PLAN_IDS)[number], string | null> = { base: null, pro: "7" };
 const PLAN_FEATURE_KEYS = {
-  base: ["f1", "f2", "f3", "f4"],
-  pro: ["f1", "f2", "f3", "f4", "f5"],
-  team: ["f1", "f2", "f3", "f4", "f5"],
+  base: ["f1", "f2", "f3"],
+  pro: ["f1", "f2", "f3"],
 } as const;
 
-const SUBSCRIPTION_PLANS: (typeof PLAN_IDS)[number][] = ["pro", "team"];
+const SUBSCRIPTION_PLANS: (typeof PLAN_IDS)[number][] = ["pro"];
 
 const BUTTON_CLASS = {
   popular: "btn-hoopstats w-full justify-center py-5",
@@ -69,8 +68,11 @@ function PriceCard({
         {name}
       </span>
       <div className="price-value">
-        {price}{" "}
-        <span className="price-period">{period}</span>
+        {price === null ? (
+          t("pricing.free")
+        ) : (
+          <>{price}{" "}<span className="price-period">{period}</span></>
+        )}
       </div>
       <p className="price-desc">{description}</p>
       <ul className="mb-12 mt-0 list-none space-y-4 pl-0">
@@ -162,7 +164,7 @@ export default function Pricing() {
             <span className="section-label">{t("pricing.label")}</span>
             <h2 className="section-title">{t("pricing.title")}</h2>
           </div>
-          <div className="grid gap-8 lg:grid-cols-3">
+          <div className="grid gap-8 lg:grid-cols-2 max-w-3xl mx-auto">
             {PLAN_IDS.map(renderPriceCard)}
           </div>
         </div>

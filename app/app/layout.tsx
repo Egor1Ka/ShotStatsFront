@@ -10,11 +10,12 @@ import BrandName from "@/components/BrandName";
 import FreeTierBanner from "@/components/FreeTierBanner";
 import { useAuth } from "@/contexts/AuthContext";
 import { useLocale } from "@/contexts/LocaleContext";
+import { AnalyzingProvider, useAnalyzing } from "@/contexts/AnalyzingContext";
 
 const NAV_KEYS = [
-  { href: "/app/live", key: "app.live" },
-  { href: "/app/upload", key: "app.upload" },
-  { href: "/app/history", key: "app.history" },
+  { href: "/app/upload", key: "app.upload", soon: false },
+  { href: "/app/history", key: "app.history", soon: false },
+  { href: "/app/live", key: "app.live", soon: true },
 ] as const;
 
 function navLinkClass(isActive: boolean): string {
@@ -25,36 +26,45 @@ function navLinkClass(isActive: boolean): string {
     : `${base} border-transparent text-label hover:text-[var(--theme-text)]`;
 }
 
+function SoonBadge() {
+  return (
+    <span className="absolute -top-4 -right-3 inline-flex items-center gap-1 rounded-xl bg-accent px-2 text-[9px] font-bold uppercase tracking-widest text-white shadow-md shadow-accent/40 whitespace-nowrap">
+      <span className="h-1 w-1 rounded-full bg-white/80 animate-pulse" />
+      Soon
+    </span>
+  );
+}
+
 function NavLink({
   href,
   label,
   isActive,
+  soon,
 }: {
   href: string;
   label: string;
   isActive: boolean;
+  soon: boolean;
 }) {
   return (
     <Link
       href={href}
       role="tab"
       aria-selected={isActive}
-      className={navLinkClass(isActive)}
+      className={`relative ${navLinkClass(isActive)}`}
     >
+      {soon && <SoonBadge />}
       {label}
     </Link>
   );
 }
 
-export default function AppLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+function AppLayoutInner({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
   const { user, loading: authLoading } = useAuth();
   const { t } = useLocale();
+  const { isAnalyzing } = useAnalyzing();
 
   useEffect(() => {
     if (authLoading) return;
@@ -75,53 +85,62 @@ export default function AppLayout({
   return (
     <div className="min-h-screen bg-page">
       <div className="mx-auto max-w-5xl px-4 py-6 sm:px-6 lg:px-8">
-        <header className="mb-6 flex flex-wrap items-center justify-between gap-4">
-          <Link href="/app/live" className="flex items-center gap-2">
-            <Logo size="header" showTextFallback={false} />
-            <BrandName size="header" />
-          </Link>
-          <div className="flex items-center gap-3">
-            <LocaleSwitcher />
-            <ThemeSwitcher />
-            {user && (
-              <Link
-                href="/app/profile"
-                className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm text-[var(--theme-text)] transition hover:bg-[var(--theme-surface-alt)]"
-              >
-                {user.avatar ? (
-                  <img
-                    src={user.avatar}
-                    alt=""
-                    className="h-8 w-8 rounded-full"
-                    width={32}
-                    height={32}
-                  />
-                ) : (
-                  <span
-                    className="flex h-8 w-8 items-center justify-center rounded-full bg-accent/20 font-display text-sm text-accent"
-                    aria-hidden
-                  >
-                    {user.name?.charAt(0) ?? "?"}
+        <div
+          className={
+            isAnalyzing ? "pointer-events-none opacity-40 select-none" : ""
+          }
+        >
+          <header className="mb-6 flex flex-wrap items-center justify-between gap-4">
+            <Link href="/app/upload" className="flex items-center gap-2">
+              <Logo size="header" showTextFallback={false} />
+              <BrandName size="header" />
+            </Link>
+            <div className="flex items-center gap-3">
+              <LocaleSwitcher />
+              <ThemeSwitcher />
+              {user && (
+                <Link
+                  href="/app/profile"
+                  className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm text-[var(--theme-text)] transition hover:bg-[var(--theme-surface-alt)]"
+                >
+                  {user.avatar ? (
+                    <img
+                      src={user.avatar}
+                      alt=""
+                      className="h-8 w-8 rounded-full"
+                      width={32}
+                      height={32}
+                    />
+                  ) : (
+                    <span
+                      className="flex h-8 w-8 items-center justify-center rounded-full bg-accent/20 font-display text-sm text-accent"
+                      aria-hidden
+                    >
+                      {user.name?.charAt(0) ?? "?"}
+                    </span>
+                  )}
+                  <span className="hidden max-w-[120px] truncate sm:inline">
+                    {user.name}
                   </span>
-                )}
-                <span className="hidden max-w-[120px] truncate sm:inline">{user.name}</span>
-              </Link>
-            )}
-          </div>
-        </header>
+                </Link>
+              )}
+            </div>
+          </header>
 
-        <nav className="mb-6 border-b border-border" role="tablist">
-          <div className="flex gap-0">
-            {NAV_KEYS.map(({ href, key }) => (
-              <NavLink
-                key={href}
-                href={href}
-                label={t(key)}
-                isActive={pathname === href}
-              />
-            ))}
-          </div>
-        </nav>
+          <nav className="mb-6 border-b border-border" role="tablist">
+            <div className="flex gap-0">
+              {NAV_KEYS.map(({ href, key, soon }) => (
+                <NavLink
+                  key={href}
+                  href={href}
+                  label={t(key)}
+                  isActive={pathname === href}
+                  soon={soon}
+                />
+              ))}
+            </div>
+          </nav>
+        </div>
 
         {pathname !== "/app/profile" && (
           <div className="mb-6">
@@ -132,5 +151,13 @@ export default function AppLayout({
         <main>{children}</main>
       </div>
     </div>
+  );
+}
+
+export default function AppLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <AnalyzingProvider>
+      <AppLayoutInner>{children}</AppLayoutInner>
+    </AnalyzingProvider>
   );
 }

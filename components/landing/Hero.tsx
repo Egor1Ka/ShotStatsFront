@@ -17,15 +17,12 @@ function Barcode() {
   ];
 
   return (
-    <div
-      className="flex h-6 gap-0.5 items-end opacity-80"
-      aria-hidden
-    >
+    <div className="flex h-6 gap-0.5 items-end opacity-80" aria-hidden>
       {bars.map((cls, i) => (
         <span
           key={i}
           className={`${cls}`}
-      style={{ backgroundColor: 'var(--theme-text)' }}
+          style={{ backgroundColor: "var(--theme-text)" }}
         />
       ))}
     </div>
@@ -39,22 +36,21 @@ export default function Hero() {
     <section className="relative flex min-h-screen items-center overflow-hidden py-20">
       <div
         className="pointer-events-none absolute left-1/2 top-1/2 z-0 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap text-center font-display text-[35vw] leading-[0.7] tracking-[-2vw] text-transparent"
-        style={{ WebkitTextStroke: '1px rgba(255,42,0,0.15)' }}
+        style={{ WebkitTextStroke: "1px rgba(255,42,0,0.15)" }}
         aria-hidden
       >
-        <span className="block text-[rgba(255,42,0,0.05)]">
-          STATS
-        </span>
-        <span className="block text-[rgba(255,42,0,0.05)]">
-          DATA
-        </span>
+        <span className="block text-[rgba(255,42,0,0.05)]">STATS</span>
+        <span className="block text-[rgba(255,42,0,0.05)]">DATA</span>
       </div>
 
       <div className="landing-grid">
         <div className="landing-inner relative z-10 grid gap-16 lg:grid-cols-2 lg:items-center">
           <div>
             <span className="section-label">{t("hero.label")}</span>
-            <h1 className="font-display text-display-hero uppercase tracking-wide drop-shadow-lg" style={{ color: 'var(--theme-text)' }}>
+            <h1
+              className="font-display text-display-hero uppercase tracking-wide drop-shadow-lg"
+              style={{ color: "var(--theme-text)" }}
+            >
               {t("hero.title1")}
               <br />
               {t("hero.title2")}
@@ -66,19 +62,15 @@ export default function Hero() {
             </p>
             <a href={getLoginUrl()} className="btn-hoopstats mt-8">
               {t("hero.cta")}{" "}
-              <span className="ml-2 opacity-50">{t("hero.ctaHint")}</span>
             </a>
-            <div className="mt-12 max-w-[480px] border-t border-border pt-6">
-              <div className="flex items-center gap-6 font-mono text-xs text-label">
-                <Barcode />
-                <span>{t("hero.meta")}</span>
-              </div>
-            </div>
           </div>
 
           <div
             className="relative flex h-[400px] items-center justify-center border border-border lg:h-[600px]"
-            style={{ background: 'radial-gradient(circle at center, var(--theme-surface) 0%, transparent 70%)' }}
+            style={{
+              background:
+                "radial-gradient(circle at center, var(--theme-surface) 0%, transparent 70%)",
+            }}
           >
             <div className="absolute -top-px -left-px h-4 w-4 border-l-2 border-t-2 border-border-muted" />
             <div className="absolute -top-px -right-px h-4 w-4 border-r-2 border-t-2 border-border-muted" />
@@ -88,16 +80,11 @@ export default function Hero() {
               <svg
                 viewBox="0 0 500 500"
                 className="h-full w-full fill-none stroke-2"
-                style={{ stroke: 'var(--theme-border-muted)' }}
+                style={{ stroke: "var(--theme-border-muted)" }}
                 aria-hidden
               >
                 <line x1="0" y1="480" x2="500" y2="480" />
-                <rect
-                  x="175"
-                  y="280"
-                  width="150"
-                  height="200"
-                />
+                <rect x="175" y="280" width="150" height="200" />
                 <path d="M 175 280 A 75 75 0 0 1 325 280" />
                 <line x1="45" y1="480" x2="45" y2="380" />
                 <line x1="455" y1="480" x2="455" y2="380" />
@@ -113,15 +100,16 @@ export default function Hero() {
                 />
                 <path
                   d="M 100 200 Q 250 50 250 435"
-                  className="stroke-[3] stroke-dash-[10_10] animate-dash"
-                  style={{ stroke: 'var(--theme-accent)', filter: 'drop-shadow(0 0 8px var(--theme-accent))' }}
+                  strokeWidth="3"
+                  strokeDasharray="14 8"
+                  className="animate-dash"
+                  style={{
+                    stroke: "var(--theme-accent)",
+                    filter:
+                      "drop-shadow(0 0 10px var(--theme-accent)) drop-shadow(0 0 20px var(--theme-accent))",
+                  }}
                 />
-                <circle
-                  cx="100"
-                  cy="200"
-                  r="4"
-                  fill="var(--theme-text)"
-                />
+                <circle cx="100" cy="200" r="4" fill="var(--theme-text)" />
               </svg>
             </div>
             <div className="data-overlay right-[10%] top-[20%]">
@@ -129,7 +117,10 @@ export default function Hero() {
               <div className="data-overlay-value">44.2°</div>
               <div className="my-2 h-px w-full bg-border-muted" />
               <div className="data-overlay-label">VELOCITY_M/S</div>
-              <div className="text-xl font-bold" style={{ color: 'var(--theme-text)' }}>
+              <div
+                className="text-xl font-bold"
+                style={{ color: "var(--theme-text)" }}
+              >
                 7.84
               </div>
             </div>

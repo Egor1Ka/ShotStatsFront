@@ -122,10 +122,15 @@ module.exports = {
           "0%, 100%": { opacity: "1" },
           "50%": { opacity: "0.2" },
         },
+        marquee: {
+          "0%": { transform: "translateX(0%)" },
+          "100%": { transform: "translateX(-100%)" },
+        },
       },
       animation: {
         dash: "dash 20s linear infinite",
         pulse: "pulse 1.5s infinite",
+        marquee: "marquee 20s linear infinite",
       },
       backgroundImage: {
         "grid-demo":

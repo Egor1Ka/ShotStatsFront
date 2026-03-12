@@ -42,7 +42,6 @@ const FOOTER_NAV_KEYS = [
     titleKey: "footer.support",
     links: [
       { href: "#faq", labelKey: "footer.knowledgeBase" },
-      { href: "#", labelKey: "footer.apiDocs" },
       { href: "#", labelKey: "footer.contacts" },
     ],
   },

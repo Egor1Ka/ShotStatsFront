@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { getWsUrl } from "@/lib/api";
 import { saveSession } from "@/lib/history";
 import { notifyBillingUpdated } from "@/lib/billingEvents";
+import { useLocale } from "@/contexts/LocaleContext";
 import type { FrameStats, Zones } from "@/lib/types";
 import HalfCourt from "./HalfCourt";
 
@@ -22,10 +23,11 @@ export default function LiveStream() {
   const [errorMessage, setErrorMessage] = useState<string>("");
   const [stats, setStats] = useState<FrameStats | null>(null);
   const lastStatsRef = useRef<FrameStats | null>(null);
+  const { t } = useLocale();
 
   const stopCamera = useCallback(() => {
     if (streamRef.current) {
-      streamRef.current.getTracks().forEach((t) => t.stop());
+      streamRef.current.getTracks().forEach((track) => track.stop());
       streamRef.current = null;
     }
   }, []);
@@ -137,7 +139,7 @@ export default function LiveStream() {
 
       ws.onerror = () => {
         setStatus("error");
-        setErrorMessage("Ошибка WebSocket");
+        setErrorMessage(t("live.wsError"));
       };
       ws.onclose = () => {
         if (status === "live") {
@@ -147,9 +149,9 @@ export default function LiveStream() {
       };
     } catch (err) {
       setStatus("error");
-      setErrorMessage(err instanceof Error ? err.message : "Не удалось включить камеру");
+      setErrorMessage(err instanceof Error ? err.message : t("live.cameraError"));
     }
-  }, [loop, status, closeWs, stopCamera]);
+  }, [loop, status, closeWs, stopCamera, t]);
 
   const stopLive = useCallback(() => {
     cancelAnimationFrame(rafRef.current);
@@ -182,7 +184,7 @@ export default function LiveStream() {
           disabled={status === "connecting" || status === "live"}
           className="rounded-lg bg-accent px-4 py-2 text-[var(--theme-text)] font-medium hover:opacity-90 disabled:opacity-50"
         >
-          {status === "connecting" ? "Подключение…" : "Начать трансляцию"}
+          {status === "connecting" ? t("live.connecting") : t("live.start")}
         </button>
         <button
           type="button"
@@ -190,7 +192,7 @@ export default function LiveStream() {
           disabled={status !== "live"}
           className="rounded-lg bg-modal border border-border px-4 py-2 text-[var(--theme-text)] font-medium hover:opacity-90 disabled:opacity-50"
         >
-          Завершить
+          {t("live.stop")}
         </button>
       </div>
 
@@ -203,19 +205,19 @@ export default function LiveStream() {
       {showStats && (
         <div className="bg-card-dark rounded-xl p-6 grid grid-cols-2 sm:grid-cols-4 gap-6">
           <div>
-            <p className="text-sm uppercase tracking-wide text-label">Всего бросков</p>
+            <p className="text-sm uppercase tracking-wide text-label">{t("live.shotsTotal")}</p>
             <p className="mt-1 text-4xl font-bold text-[var(--theme-text)]">{stats.shots_total}</p>
           </div>
           <div>
-            <p className="text-sm uppercase tracking-wide text-label">Попаданий</p>
+            <p className="text-sm uppercase tracking-wide text-label">{t("live.shotsMade")}</p>
             <p className="mt-1 text-4xl font-bold text-[var(--theme-text)]">{stats.shots_made}</p>
           </div>
           <div>
-            <p className="text-sm uppercase tracking-wide text-label">Промахов</p>
+            <p className="text-sm uppercase tracking-wide text-label">{t("live.shotsMissed")}</p>
             <p className="mt-1 text-4xl font-bold text-miss">{stats.shots_missed}</p>
           </div>
           <div>
-            <p className="text-sm uppercase tracking-wide text-label">Точность</p>
+            <p className="text-sm uppercase tracking-wide text-label">{t("live.accuracy")}</p>
             <p className="mt-1 text-4xl font-bold text-accent">
               {typeof stats.accuracy === "number" ? stats.accuracy.toFixed(1) : stats.accuracy}%
             </p>
@@ -235,13 +237,13 @@ export default function LiveStream() {
           <canvas ref={canvasRef} className="hidden" width={CAPTURE_WIDTH} height={CAPTURE_HEIGHT} />
           {status === "idle" && (
             <div className="flex aspect-video items-center justify-center rounded-xl border-2 border-dashed border-border bg-content text-label">
-              Нажмите «Начать трансляцию» и разрешите доступ к камере
+              {t("live.cameraHint")}
             </div>
           )}
         </div>
 
         <div className="flex-shrink-0">
-          <p className="mb-2 text-sm font-medium uppercase tracking-wide text-label">Зоны по полу</p>
+          <p className="mb-2 text-sm font-medium uppercase tracking-wide text-label">{t("live.zonesTitle")}</p>
           <HalfCourt zones={zones} className="h-[300px] w-full max-w-[330px] rounded-xl overflow-hidden" />
         </div>
       </div>
