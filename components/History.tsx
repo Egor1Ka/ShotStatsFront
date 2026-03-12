@@ -1,13 +1,17 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { getSessions, deleteSession } from "@/lib/history";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+
+import { getSessions } from "@/lib/history";
 import { useAuth } from "@/contexts/AuthContext";
 import { useLocale } from "@/contexts/LocaleContext";
 import type { SavedSession } from "@/lib/types";
 import type { LocaleId } from "@/lib/locale-config";
 import HalfCourt from "./HalfCourt";
 import ProgressCircle from "./ProgressCircle";
+
+const PAGE_SIZE = 6;
 
 const LOCALE_TO_BCP47: Record<LocaleId, string> = {
   ru: "ru-RU",
@@ -44,16 +48,12 @@ function SessionCard({
   session,
   isSelected,
   onSelect,
-  onDelete,
-  deleting,
   t,
   locale,
 }: {
   session: SavedSession;
   isSelected: boolean;
   onSelect: () => void;
-  onDelete: (e: React.MouseEvent) => void;
-  deleting: boolean;
   t: (key: string) => string;
   locale: LocaleId;
 }) {
@@ -81,19 +81,8 @@ function SessionCard({
               {session.shots_made}/{session.shots_total}
             </p>
           </div>
-          <div className="mt-3 flex items-center gap-2">
+          <div className="mt-3">
             <span className="text-sm text-label">{t("history.completed")}</span>
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                onDelete(e);
-              }}
-              disabled={deleting}
-              className="border border-accent bg-accent px-2 py-1 font-mono text-xs font-bold uppercase tracking-wider text-white hover:opacity-90 disabled:opacity-50"
-            >
-              {deleting ? "…" : t("history.delete")}
-            </button>
           </div>
         </div>
         <ProgressCircle value={accuracyPct} size={56} strokeWidth={4} />
@@ -102,16 +91,62 @@ function SessionCard({
   );
 }
 
+function Paginator({
+  offset,
+  totalPages,
+  onPrev,
+  onNext,
+  t,
+}: {
+  offset: number;
+  totalPages: number;
+  onPrev: () => void;
+  onNext: () => void;
+  t: (key: string, params?: Record<string, string | number>) => string;
+}) {
+  if (totalPages <= 1) return null;
+
+  const pageLabel = t("history.pageOf", { current: offset + 1, total: totalPages });
+
+  return (
+    <div className="flex items-center justify-between gap-4 font-mono text-sm">
+      <button
+        type="button"
+        onClick={onPrev}
+        disabled={offset === 0}
+        className="app-card px-4 py-2 font-bold uppercase tracking-wider text-[var(--theme-text)] hover:opacity-90 disabled:opacity-30"
+      >
+        {t("history.pagePrev")}
+      </button>
+      <span className="text-label">{pageLabel}</span>
+      <button
+        type="button"
+        onClick={onNext}
+        disabled={offset >= totalPages - 1}
+        className="app-card px-4 py-2 font-bold uppercase tracking-wider text-[var(--theme-text)] hover:opacity-90 disabled:opacity-30"
+      >
+        {t("history.pageNext")}
+      </button>
+    </div>
+  );
+}
+
 export default function History() {
   const [sessions, setSessions] = useState<SavedSession[]>([]);
+  const [total, setTotal] = useState(0);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string>("");
   const { user } = useAuth();
   const { t, locale } = useLocale();
-  const [deletingId, setDeletingId] = useState<string | null>(null);
 
-  const loadSessions = useCallback(async () => {
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const offset = Math.max(0, parseInt(searchParams.get("offset") ?? "0", 10) || 0);
+  const totalPages = Math.ceil(total / PAGE_SIZE);
+
+  const loadSessions = useCallback(async (page: number) => {
     if (!user) {
       setSessions([]);
       return;
@@ -119,8 +154,9 @@ export default function History() {
     setLoading(true);
     setError("");
     try {
-      const list = await getSessions();
-      setSessions(list);
+      const result = await getSessions(page);
+      setSessions(result.items);
+      setTotal(result.total);
     } catch (e) {
       setError(e instanceof Error ? e.message : t("history.loadError"));
       setSessions([]);
@@ -130,8 +166,23 @@ export default function History() {
   }, [user, t]);
 
   useEffect(() => {
-    loadSessions();
-  }, [loadSessions]);
+    loadSessions(offset);
+  }, [loadSessions, offset]);
+
+  const goToPage = useCallback((page: number) => {
+    const params = new URLSearchParams(searchParams.toString());
+    if (page === 0) {
+      params.delete("offset");
+    } else {
+      params.set("offset", String(page));
+    }
+    const qs = params.toString();
+    router.push(qs ? `?${qs}` : pathname);
+    setSelectedId(null);
+  }, [router, searchParams]);
+
+  const goToPrev = useCallback(() => goToPage(offset - 1), [goToPage, offset]);
+  const goToNext = useCallback(() => goToPage(offset + 1), [goToPage, offset]);
 
   const selectSession = useCallback((id: string) => {
     setSelectedId(id);
@@ -139,21 +190,6 @@ export default function History() {
 
   const selected = selectedId ? sessions.find((s) => s.id === selectedId) ?? null : null;
 
-  const handleDelete = useCallback(
-    async (e: React.MouseEvent, id: string) => {
-      e.preventDefault();
-      e.stopPropagation();
-      setDeletingId(id);
-      try {
-        await deleteSession(id);
-        if (selectedId === id) setSelectedId(null);
-        await loadSessions();
-      } finally {
-        setDeletingId(null);
-      }
-    },
-    [selectedId, loadSessions]
-  );
 
   if (!user) {
     return (
@@ -171,7 +207,7 @@ export default function History() {
         </h2>
         <button
           type="button"
-          onClick={loadSessions}
+          onClick={() => loadSessions(offset)}
           disabled={loading}
           className="app-card px-4 py-2 font-mono text-sm font-bold uppercase tracking-wider text-[var(--theme-text)] hover:opacity-90 disabled:opacity-50"
         >
@@ -199,8 +235,6 @@ export default function History() {
               session={session}
               isSelected={selectedId === session.id}
               onSelect={() => selectSession(session.id)}
-              onDelete={(e) => handleDelete(e, session.id)}
-              deleting={deletingId === session.id}
               t={t}
               locale={locale}
             />
@@ -208,20 +242,20 @@ export default function History() {
         </div>
       )}
 
+      <Paginator
+        offset={offset}
+        totalPages={totalPages}
+        onPrev={goToPrev}
+        onNext={goToNext}
+        t={t}
+      />
+
       {selected && (
         <div className="app-card p-6">
-          <div className="mb-4 flex items-start justify-between gap-4">
+          <div className="mb-4">
             <h3 className="font-mono text-sm font-medium text-[var(--theme-text)]">
               {formatDateFull(selected.timestamp, locale)} — {selected.source === "live" ? t("history.sourceLive") : t("history.sourceUpload")}
             </h3>
-            <button
-              type="button"
-              onClick={(e) => handleDelete(e, selected.id)}
-              disabled={deletingId === selected.id}
-              className="border border-accent bg-accent px-3 py-1.5 font-mono text-sm font-bold uppercase tracking-wider text-white hover:opacity-90 disabled:opacity-50"
-            >
-              {deletingId === selected.id ? "…" : t("history.delete")}
-            </button>
           </div>
           <div className="mb-4 flex flex-wrap gap-6 font-mono text-sm text-label">
             <span>{t("history.made")}: {selected.shots_made}</span>

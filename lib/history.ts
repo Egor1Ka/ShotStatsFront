@@ -4,7 +4,10 @@ import {
   getSessions as apiGetSessions,
   getSessionById as apiGetSessionById,
   deleteSession as apiDeleteSession,
+  type SessionsPage,
 } from "./backend";
+
+export type { SessionsPage };
 
 export const saveSession = async (payload: {
   source: SessionSource;
@@ -14,7 +17,8 @@ export const saveSession = async (payload: {
   zones: Zones;
 }): Promise<SavedSession> => apiCreateSession(payload);
 
-export const getSessions = (): Promise<SavedSession[]> => apiGetSessions();
+export const getSessions = (offset: number): Promise<SessionsPage> =>
+  apiGetSessions(offset);
 
 export const getSessionById = (id: string): Promise<SavedSession | null> =>
   apiGetSessionById(id);

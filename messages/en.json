@@ -95,6 +95,7 @@
     "title": "Pricing plans",
     "badge": "OPTIMAL",
     "period": "/mo",
+    "subscribeLoading": "Redirecting…",
     "base": {
       "name": "BASE_TIER",
       "desc": "For individual practice and getting started.",
@@ -176,7 +177,10 @@
     "made": "Made",
     "total": "Total",
     "accuracy": "Accuracy",
-    "zonesTitle": "Floor zones"
+    "zonesTitle": "Floor zones",
+    "pagePrev": "← Prev",
+    "pageNext": "Next →",
+    "pageOf": "Page {current} of {total}"
   },
   "theme": {
     "dark": "Switch to dark theme",
@@ -192,7 +196,11 @@
   "profile": {
     "title": "Profile",
     "email": "Email",
-    "logout": "Sign out"
+    "logout": "Sign out",
+    "subscriptionSuccess": "Subscription activated. Your plan is now active.",
+    "subscriptionPending": "Processing payment, activating your plan...",
+    "subscriptionPendingTimeout": "Payment received. Activation may take a few minutes — refresh the page to check.",
+    "subscriptionCancel": "Checkout was cancelled."
   },
   "upload": {
     "title": "VIDEO ANALYSIS",

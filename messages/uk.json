@@ -95,6 +95,7 @@
     "title": "Тарифні плани",
     "badge": "OPTIMAL",
     "period": "₴/міс",
+    "subscribeLoading": "Перехід…",
     "base": {
       "name": "БАЗОВИЙ_РІВЕНЬ",
       "desc": "Для індивідуальних тренувань та знайомства з платформою.",
@@ -176,7 +177,10 @@
     "made": "Попав",
     "total": "Всього",
     "accuracy": "Точність",
-    "zonesTitle": "Зони по половині"
+    "zonesTitle": "Зони по половині",
+    "pagePrev": "← Назад",
+    "pageNext": "Далі →",
+    "pageOf": "Сторінка {current} з {total}"
   },
   "theme": {
     "dark": "Увімкнути темну тему",
@@ -192,7 +196,11 @@
   "profile": {
     "title": "Профіль",
     "email": "Email",
-    "logout": "Вийти з акаунту"
+    "logout": "Вийти з акаунту",
+    "subscriptionSuccess": "Підписку активовано. Ваш тариф активний.",
+    "subscriptionPending": "Обробляємо оплату, активуємо тариф...",
+    "subscriptionPendingTimeout": "Оплату отримано. Активація може зайняти кілька хвилин — оновіть сторінку.",
+    "subscriptionCancel": "Оформлення скасовано."
   },
   "upload": {
     "title": "АНАЛІЗ ЗАПИСУ",

@@ -1,23 +1,22 @@
 import type { SavedSession, SessionSource, Zones } from "./types";
 
-const getBackendUrl = (): string => {
-  if (typeof window === "undefined") {
-    return process.env.NEXT_PUBLIC_BACKEND_URL ?? "http://localhost:9000";
-  }
-  return process.env.NEXT_PUBLIC_BACKEND_URL ?? "http://localhost:9000";
-};
+const getBackendUrl = (): string =>
+  process.env.NEXT_PUBLIC_BACKEND_URL ?? "http://localhost:9000";
 
 const getApiPrefix = (): string =>
   process.env.NEXT_PUBLIC_API_PREFIX ?? "";
+
+const buildApiUrl = (path: string): string => {
+  const base = getBackendUrl().replace(/\/$/, "");
+  const prefix = getApiPrefix().replace(/\/$/, "");
+  return prefix ? `${base}${prefix}${path}` : `${base}${path}`;
+};
 
 function backendFetch(
   path: string,
   options: RequestInit = {}
 ): Promise<Response> {
-  const base = getBackendUrl().replace(/\/$/, "");
-  const prefix = getApiPrefix().replace(/\/$/, "");
-  const url = prefix ? `${base}${prefix}${path}` : `${base}${path}`;
-  return fetch(url, {
+  return fetch(buildApiUrl(path), {
     ...options,
     credentials: "include",
     headers: {
@@ -37,10 +36,15 @@ export interface BackendSession {
   zones: Zones;
 }
 
+const parseTimestamp = (raw: BackendSession): number =>
+  typeof raw.timestamp === "string"
+    ? new Date(raw.timestamp).getTime()
+    : raw.timestamp;
+
 function toSavedSession(raw: BackendSession): SavedSession {
   return {
     id: raw.id,
-    timestamp: typeof raw.timestamp === "string" ? new Date(raw.timestamp).getTime() : raw.timestamp,
+    timestamp: parseTimestamp(raw),
     source: raw.source,
     shots_made: raw.shots_made,
     shots_total: raw.shots_total,
@@ -57,15 +61,11 @@ export interface AuthUser {
 }
 
 export function getLoginUrl(): string {
-  const base = getBackendUrl().replace(/\/$/, "");
-  const prefix = getApiPrefix().replace(/\/$/, "");
-  return prefix ? `${base}${prefix}/auth/google` : `${base}/auth/google`;
+  return buildApiUrl("/auth/google");
 }
 
 export function getLogoutUrl(): string {
-  const base = getBackendUrl().replace(/\/$/, "");
-  const prefix = getApiPrefix().replace(/\/$/, "");
-  return prefix ? `${base}${prefix}/auth/logout` : `${base}/auth/logout`;
+  return buildApiUrl("/auth/logout");
 }
 
 export async function refreshAuth(): Promise<AuthUser | null> {
@@ -94,14 +94,24 @@ export async function createSession(payload: {
   return toSavedSession(raw);
 }
 
-export async function getSessions(): Promise<SavedSession[]> {
-  const res = await backendFetch("/sessions");
+export interface SessionsPage {
+  items: SavedSession[];
+  total: number;
+  hasMore: boolean;
+}
+
+export async function getSessions(offset: number): Promise<SessionsPage> {
+  const res = await backendFetch(`/sessions?offset=${offset}`);
   if (!res.ok) {
-    if (res.status === 401) return [];
+    if (res.status === 401) return { items: [], total: 0, hasMore: false };
     throw new Error((await res.json()).error ?? res.statusText);
   }
-  const list = (await res.json()) as BackendSession[];
-  return list.map(toSavedSession);
+  const data = (await res.json()) as { items: BackendSession[]; total: number; hasMore: boolean };
+  return {
+    items: data.items.map(toSavedSession),
+    total: data.total,
+    hasMore: data.hasMore,
+  };
 }
 
 export async function getSessionById(id: string): Promise<SavedSession | null> {
@@ -174,4 +184,21 @@ export async function getBillingStatus(): Promise<BillingStatus> {
     throw new Error(data.error ?? "Failed to load billing status");
   }
   return res.json() as Promise<BillingStatus>;
+}
+
+export interface CheckoutSessionResponse {
+  checkout_url: string;
+}
+
+export async function createCheckoutSession(planCode: string): Promise<CheckoutSessionResponse> {
+  const res = await backendFetch("/subscriptions/checkout", {
+    method: "POST",
+    body: JSON.stringify({ planCode }),
+  });
+  if (!res.ok) {
+    if (res.status === 401) throw new Error("Unauthorized");
+    const data = (await res.json()) as { error?: string };
+    throw new Error(data.error ?? "Failed to create checkout");
+  }
+  return res.json() as Promise<CheckoutSessionResponse>;
 }

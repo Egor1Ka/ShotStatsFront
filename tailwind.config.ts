@@ -56,7 +56,7 @@ const config: Config = {
         brand: "var(--theme-brand)",
       },
       borderRadius: {
-        theme-sm: "var(--theme-radius-sm)",
+        "theme-sm": "var(--theme-radius-sm)",
         "theme-md": "var(--theme-radius-md)",
         "theme-lg": "var(--theme-radius-lg)",
         "theme-full": "var(--theme-radius-full)",

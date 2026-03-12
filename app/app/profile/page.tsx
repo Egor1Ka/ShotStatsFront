@@ -1,21 +1,101 @@
 "use client";
 
-import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { useAuth } from "@/contexts/AuthContext";
 import { useLocale } from "@/contexts/LocaleContext";
-import { getLogoutUrl } from "@/lib/backend";
+import { getBillingStatus, getLogoutUrl, type BillingStatus } from "@/lib/backend";
+import { BILLING_INVALIDATE_EVENT } from "@/lib/billingEvents";
 import CurrentPlanCard from "@/components/CurrentPlanCard";
+
+const POLL_INTERVAL_MS = 2000;
+const MAX_POLL_ATTEMPTS = 6;
+
+type BannerState = "polling" | "active" | "timeout" | "cancel" | null;
+
+const isSubscriptionActive = (status: BillingStatus): boolean =>
+  status.accessSource === "subscription";
+
+const nextAttempt = (count: number) => count + 1;
+
+const dispatchBillingInvalidate = () => {
+  window.dispatchEvent(new CustomEvent(BILLING_INVALIDATE_EVENT));
+};
+
+const BANNER_CLASS = {
+  active: "border-success/30 bg-success/10 text-success",
+  polling: "border-border bg-[var(--theme-surface-alt)] text-[var(--theme-text-muted)]",
+  timeout: "border-warning-border bg-warning-bg text-warning-text",
+  cancel: "border-[var(--theme-text-muted)]/30 bg-[var(--theme-surface-alt)] text-[var(--theme-text-muted)]",
+} as const;
 
 export default function ProfilePage() {
   const { user } = useAuth();
   const { t } = useLocale();
+  const searchParams = useSearchParams();
+  const subscriptionParam = searchParams.get("subscription");
+  const didInit = useRef(false);
+  const [bannerState, setBannerState] = useState<BannerState>(null);
+  const [pollCount, setPollCount] = useState(0);
 
-  if (!user) {
-    return null;
-  }
+  useEffect(() => {
+    if (didInit.current) return;
+    didInit.current = true;
+    if (subscriptionParam === "cancel") {
+      setBannerState("cancel");
+      return;
+    }
+    if (subscriptionParam === "success") {
+      setBannerState("polling");
+      setPollCount(1);
+      dispatchBillingInvalidate();
+    }
+  }, [subscriptionParam]);
+
+  useEffect(() => {
+    if (bannerState !== "polling") return;
+    if (pollCount > MAX_POLL_ATTEMPTS) {
+      setBannerState("timeout");
+      return;
+    }
+
+    const onData = (status: BillingStatus) => {
+      if (isSubscriptionActive(status)) {
+        setBannerState("active");
+      }
+    };
+
+    const onPollTimer = () => {
+      getBillingStatus().then(onData);
+      setPollCount(nextAttempt);
+    };
+
+    const timer = setTimeout(onPollTimer, POLL_INTERVAL_MS);
+    return () => clearTimeout(timer);
+  }, [bannerState, pollCount]);
+
+  if (!user) return null;
+
+  const BANNER_TEXT: Record<NonNullable<BannerState>, string> = {
+    active: t("profile.subscriptionSuccess"),
+    polling: t("profile.subscriptionPending"),
+    timeout: t("profile.subscriptionPendingTimeout"),
+    cancel: t("profile.subscriptionCancel"),
+  };
+
+  const bannerText = bannerState ? BANNER_TEXT[bannerState] : null;
 
   return (
     <div className="space-y-8">
+      {bannerState && bannerText && (
+        <div
+          role="status"
+          className={`rounded-theme-lg border px-4 py-3 text-sm ${BANNER_CLASS[bannerState]}`}
+        >
+          {bannerText}
+        </div>
+      )}
+
       <h1 className="font-display text-2xl uppercase tracking-wide text-[var(--theme-text)]">
         {t("profile.title")}
       </h1>
@@ -34,7 +114,7 @@ export default function ProfilePage() {
               className="flex h-20 w-20 items-center justify-center rounded-full border-2 border-border bg-[var(--theme-surface-alt)] font-display text-3xl text-accent"
               aria-hidden
             >
-              {user.name?.charAt(0) ?? "?"}
+              {user.name ? user.name.charAt(0) : "?"}
             </div>
           )}
           <div className="min-w-0">
@@ -56,7 +136,6 @@ export default function ProfilePage() {
           </a>
         </div>
       </div>
-      
 
       <section className="max-w-md" aria-labelledby="plan-heading">
         <h2
